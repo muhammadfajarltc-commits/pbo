@@ -1,21 +1,19 @@
 <?php
 
-require('./PropertyConstant.php');
+require __DIR__ . '/property_constant.php';
 
-use pboif25f\Marketplace\Produk;
+use pbo\Marketplace\Product;
 
 //object
-$product = new Product('p001','laptop',10000000,5);
-
+$product = new Product('p001', 'laptop', 10000000, 5);
 
 //hasil
-echo "Product: ". $product->nama;
+echo "Product: " . $product->nama;
 echo "<br>";
-echo "Harga: ". $product->harga;
+echo "Harga: " . $product->harga;
 echo "<br>";
-echo "Stok: ". $product->stok;
+echo "Stok: " . $product->stok;
 echo "<br>";
-echo "Pajak: ". $product->PAJAK()."%";
-echo "<br>";
-echo "<br>";
-echo "Total setelah pajak: Rp.". $product->total();
+echo "Pajak: " . $product->pajak() . "%";
+echo "<br><br>";
+echo "Total setelah pajak: Rp." . $product->total();
