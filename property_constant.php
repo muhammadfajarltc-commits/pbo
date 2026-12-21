@@ -1,44 +1,67 @@
 <?php
+#produk
+namespace Pbo\Marketplace;
 
-namespace pbo\Marketplace;
+class Produk
+{
+    private string $kode = '';
+    private string $nama = '';
+    private int $harga = 0;
+    private int $stok = 0;
 
-class Product {
-
-    //property
-    public string $kode;
-    public string $nama;
-    public int $harga;
-    public int $stok;
-
-    //constant
     public const PAJAK = 0.11;
 
-    public function __construct(string $kode, string $nama, int $harga, int $stok) {
+    public function setKode(string $kode)
+    {
         $this->kode = $kode;
+        return $this;
+    }
+
+    public function setNama(string $nama)
+    {
         $this->nama = $nama;
+        return $this;
+    }
+
+    public function setHarga(int $harga)
+    {
         $this->harga = $harga;
+        return $this;
+    }
+
+    public function setStok(int $stok)
+    {
         $this->stok = $stok;
+        return $this;
     }
 
-    public function pajak() {
-        return self::PAJAK * 100; //11
+    public function getKode()
+    {
+        return $this->kode;
     }
 
-    public function total() {
-        return $this->harga + ($this->harga * self::PAJAK);
+    public function getNama()
+    {
+        return $this->nama;
+    }
+
+    public function getHarga()
+    {
+        return $this->harga;
+    }
+
+    public function getStok()
+    {
+        return $this->stok;
+    }
+
+    public function pajak()
+    {
+        return self::PAJAK * 100;
+    }
+
+    public function total()
+    {
+        return $this->harga + $this->harga * self::PAJAK;
     }
 }
-
-//object
-$product = new Product('p001', 'laptop', 10000000, 5);
-
-//hasil
-echo "Product: " . $product->nama;
-echo "<br>";
-echo "Harga: " . $product->harga;
-echo "<br>";
-echo "Stok: " . $product->stok;
-echo "<br>";
-echo "Pajak: " . $product->pajak() . "%";
-echo "<br><br>";
-echo "Total setelah pajak: Rp." . $product->total();
