@@ -1,69 +1,30 @@
 <?php
-#produk
-namespace Pbo\Marketplace;
 
-class Produk
-{
-    private string $kode = '';
-    private string $nama = '';
-    private int $harga = 0;
-    private int $stok = 0;
+namespace pbo\Marketplace;
 
+class Product {
+
+    //property
+    public string $kode;
+    public string $nama;
+    public int $harga;
+    public int $stok;
+
+    //constant
     public const PAJAK = 0.11;
-
-    public function __construct() {}
-
-    public function setKode($kode)
-    {
+    public function __construct ($kode, $nama, $harga, $stok) {
         $this->kode = $kode;
-        return $this;
-    }
-
-    public function setNama($nama)
-    {
         $this->nama = $nama;
-        return $this;
-    }
-
-    public function setHarga($harga)
-    {
         $this->harga = $harga;
-        return $this;
-    }
-
-    public function setStok($stok)
-    {
         $this->stok = $stok;
-        return $this;
+
     }
 
-    public function getKode()
-    {
-        return $this->kode;
+    public function PAJAK(){
+        return self::PAJAK * 100; //11
     }
 
-    public function getNama()
-    {
-        return $this->nama;
-    }
-
-    public function getHarga()
-    {
-        return $this->harga;
-    }
-
-    public function getStok()
-    {
-        return $this->stok;
-    }
-
-    public function pajak()
-    {
-        return self::PAJAK * 100;
-    }
-
-    public function total()
-    {
-        return $this->harga + $this->harga * self::PAJAK;
+    public function total() {
+        return $this->harga + ($this->harga * self::PAJAK);
     }
 }
