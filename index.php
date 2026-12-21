@@ -1,19 +1,26 @@
 <?php
 
-require __DIR__ . '/property_constant.php';
+// Panggil file class Produk
+require_once __DIR__ . '/property_constant.php';
 
-use pbo\Marketplace\Product;
+use Pbo\Marketplace\Produk;
 
 //object
-$product = new Product('p001', 'laptop', 10000000, 5);
+$produk = new Produk();
+
+$produk->setKode('P0001')->setNama('Laptop')->setHarga(10000000)->setStok(5);
 
 //hasil
-echo "Product: " . $product->nama;
-echo "<br>";
-echo "Harga: " . $product->harga;
-echo "<br>";
-echo "Stok: " . $product->stok;
-echo "<br>";
-echo "Pajak: " . $product->pajak() . "%";
-echo "<br><br>";
-echo "Total setelah pajak: Rp." . $product->total();
+echo "Produk: " . $produk->getNama();
+echo "<br/>";
+
+echo "Harga: Rp." . $produk->getHarga();
+echo "<br/>";
+
+echo "Stok: " . $produk->getStok();
+echo "<br/>";
+
+echo "Pajak: " . $produk->pajak() . "%";
+echo "<br/>";
+
+echo "Total harga setelah pajak: Rp." . $produk->total();
