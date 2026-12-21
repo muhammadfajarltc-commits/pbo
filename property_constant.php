@@ -1,5 +1,7 @@
 <?php
 
+namespace pbo\Marketplace;
+
 class Product {
 
     //property
@@ -26,19 +28,3 @@ class Product {
         return $this->harga + ($this->harga * self::PAJAK);
     }
 }
-
-//object
-$product = new Product('p001','laptop',10000000,5);
-
-
-//hasil
-echo "Product: ". $product->nama;
-echo "<br>";
-echo "Harga: ". $product->harga;
-echo "<br>";
-echo "Stok: ". $product->stok;
-echo "<br>";
-echo "Pajak: ". $product->PAJAK()."%";
-echo "<br>";
-echo "<br>";
-echo "Total setelah pajak: Rp.". $product->total();
