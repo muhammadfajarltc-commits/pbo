@@ -1,17 +1,12 @@
 <?php
-
 namespace Pbo\Marketplace;
 
-require_once __DIR__ . '/property_constant.php';
+require_once __DIR__ . '/property-constant.php';
 
-class Jasa extends Produk
-{
-    public function payment(string $tipe)
-    {
-        return match ($tipe) {
-            "virtual" => "Virtual Account",
-            "qris" => "QRIS",
-            default => "hanya bisa virtual account dan qris",
-        };
+class Jasa extends Produk {
+    public const PAJAK = 0.11;
+
+    public function payment (Payment $payment) {
+        return $payment->pay ();
     }
 }
